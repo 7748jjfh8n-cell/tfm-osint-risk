@@ -1,0 +1,50 @@
+{
+  "email": "anonymous@gmail.com",
+  "registered_platforms": [
+    {
+      "platform": "spotify",
+      "exists": true,
+      "recovery_url": null,
+      "phone_recovery": null,
+      "other_info": null,
+      "rate_limited": false
+    },
+    {
+      "platform": "amazon",
+      "exists": true,
+      "recovery_url": null,
+      "phone_recovery": null,
+      "other_info": null,
+      "rate_limited": false
+    },
+    {
+      "platform": "twitter",
+      "exists": true,
+      "recovery_url": null,
+      "phone_recovery": null,
+      "other_info": null,
+      "rate_limited": false
+    },
+    {
+      "platform": "firefox",
+      "exists": true,
+      "recovery_url": null,
+      "phone_recovery": null,
+      "other_info": null,
+      "rate_limited": false
+    },
+    {
+      "platform": "office365",
+      "exists": true,
+      "recovery_url": null,
+      "phone_recovery": null,
+      "other_info": null,
+      "rate_limited": false
+    }
+  ],
+  "errors": [],
+  "summary": {
+    "total_registered": 5,
+    "has_errors": false
+  }
+}

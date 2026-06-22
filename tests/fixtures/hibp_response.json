@@ -1,0 +1,95 @@
+{
+  "email": "anonymous@gmail.com",
+  "breaches": [
+    {
+      "Name": "Shotbow",
+      "Title": "Shotbow",
+      "Domain": "shotbow.net",
+      "BreachDate": "2016-05-09",
+      "AddedDate": "2017-10-29T23:53:20Z",
+      "ModifiedDate": "2017-10-29T23:53:20Z",
+      "PwnCount": 1052753,
+      "Description": "In May 2016, the multiplayer server for Minecraft service <a href=\"https://shotbow.net/forum/threads/security-data-breach-and-information-leak.346321/\" target=\"_blank\" rel=\"noopener\">Shotbow announced they'd suffered a data breach</a>. The incident resulted in the exposure of over 1 million unique email addresses, usernames and salted SHA-256 password hashes.",
+      "LogoPath": "https://logos.haveibeenpwned.com/Shotbow.png",
+      "Attribution": null,
+      "DisclosureUrl": null,
+      "DataClasses": [
+        "Email addresses",
+        "Passwords",
+        "Usernames"
+      ],
+      "IsVerified": true,
+      "IsFabricated": false,
+      "IsSensitive": false,
+      "IsRetired": false,
+      "IsSpamList": false,
+      "IsMalware": false,
+      "IsSubscriptionFree": false,
+      "IsStealerLog": false
+    },
+    {
+      "Name": "Deezer",
+      "Title": "Deezer",
+      "Domain": "deezer.com",
+      "BreachDate": "2019-04-22",
+      "AddedDate": "2023-01-02T03:10:50Z",
+      "ModifiedDate": "2025-12-09T03:35:26Z",
+      "PwnCount": 229037936,
+      "Description": "In late 2022, the music streaming service <a href=\"https://restoreprivacy.com/music-service-deezer-data-breach/\" target=\"_blank\" rel=\"noopener\">Deezer disclosed a data breach that impacted over 240M customers</a>. The breach dated back to a mid-2019 backup exposed by a 3rd party partner which was subsequently sold and then broadly redistributed on a popular hacking forum. Impacted data included 229M unique email addresses, IP addresses, names, usernames, genders, DoBs and the geographic location of the customer.",
+      "LogoPath": "https://logos.haveibeenpwned.com/Deezer.png",
+      "Attribution": null,
+      "DisclosureUrl": "https://support.deezer.com/hc/en-gb/articles/7726141292317-Third-Party-Data-Breach",
+      "DataClasses": [
+        "Dates of birth",
+        "Email addresses",
+        "Genders",
+        "Geographic locations",
+        "IP addresses",
+        "Names",
+        "Spoken languages",
+        "Usernames"
+      ],
+      "IsVerified": true,
+      "IsFabricated": false,
+      "IsSensitive": false,
+      "IsRetired": false,
+      "IsSpamList": false,
+      "IsMalware": false,
+      "IsSubscriptionFree": false,
+      "IsStealerLog": false
+    },
+    {
+      "Name": "Life360",
+      "Title": "Life360",
+      "Domain": "life360.com",
+      "BreachDate": "2024-03-01",
+      "AddedDate": "2024-07-20T21:40:31Z",
+      "ModifiedDate": "2024-07-22T20:46:04Z",
+      "PwnCount": 442519,
+      "Description": "In July 2024, <a href=\"https://www.bleepingcomputer.com/news/security/over-400-000-life360-user-phone-numbers-leaked-via-unsecured-android-api/\" target=\"_blank\" rel=\"noopener\">data scraped from a misconfigured Life360 API was posted online after being obtained several months earlier</a>. The records included 443k unique email addresses and in most cases, corresponding names and phone numbers (some records were null or obfuscated). Life360 promptly notified impacted users after the incident was discovered.",
+      "LogoPath": "https://logos.haveibeenpwned.com/Life360.png",
+      "Attribution": null,
+      "DisclosureUrl": null,
+      "DataClasses": [
+        "Email addresses",
+        "Names",
+        "Phone numbers"
+      ],
+      "IsVerified": true,
+      "IsFabricated": false,
+      "IsSensitive": false,
+      "IsRetired": false,
+      "IsSpamList": false,
+      "IsMalware": false,
+      "IsSubscriptionFree": false,
+      "IsStealerLog": false
+    }
+  ],
+  "pastes": [],
+  "errors": [],
+  "summary": {
+    "total_breaches": 3,
+    "total_pastes": 0,
+    "has_errors": false
+  }
+}

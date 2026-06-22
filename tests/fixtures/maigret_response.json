@@ -1,0 +1,280 @@
+{
+  "username": "anonymous",
+  "accounts_found": [
+    {
+      "site": {
+        "tags": [
+          "coding"
+        ],
+        "regexCheck": "^[a-zA-Z0-9](?:[a-zA-Z0-9]|-(?=[a-zA-Z0-9])){0,38}$",
+        "urlProbe": "https://api.github.com/users/{username}",
+        "checkType": "status_code",
+        "alexaRank": 10,
+        "urlMain": "https://www.github.com/",
+        "url": "https://github.com/{username}",
+        "usernameClaimed": "blue",
+        "usernameUnclaimed": "noonewouldeverusethis7"
+      },
+      "url": "https://github.com/anonymous",
+      "status": {
+        "username": "anonymous",
+        "site_name": "GitHub",
+        "url": "https://github.com/anonymous",
+        "status": "Claimed",
+        "ids": {
+          "uid": "129885883",
+          "image": "https://avatars.githubusercontent.com/u/129885883?v=4",
+          "created_at": "2023-04-04T16:48:41Z",
+          "follower_count": "0",
+          "following_count": "0",
+          "fullname": "3nclenque",
+          "public_gists_count": "1",
+          "public_repos_count": "3"
+        },
+        "tags": [
+          "coding"
+        ]
+      },
+      "username": "anonymous",
+      "parsing_enabled": true,
+      "rank": 10
+    },
+    {
+      "site": {
+        "tags": [
+          "social",
+          "video"
+        ],
+        "headers": {
+          "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/87.0.4280.88 Safari/537.36"
+        },
+        "errors": {
+          "tiktok-verify-page": "Captcha detected"
+        },
+        "checkType": "message",
+        "presenseStrs": [
+          "\"nickname\":"
+        ],
+        "absenceStrs": [
+          "serverCode\":404"
+        ],
+        "alexaRank": 24,
+        "urlMain": "https://www.tiktok.com/",
+        "url": "https://www.tiktok.com/@{username}",
+        "usernameClaimed": "red",
+        "usernameUnclaimed": "noonewouldeverusethis1"
+      },
+      "url": "https://www.tiktok.com/@anonymous",
+      "status": {
+        "username": "anonymous",
+        "site_name": "TikTok",
+        "url": "https://www.tiktok.com/@anonymous",
+        "status": "Claimed",
+        "ids": {
+          "tiktok_id": "6755265016956093445",
+          "tiktok_username": "anonymous",
+          "fullname": "anonymous",
+          "image": "https://p16-common-sign.tiktokcdn-eu.com/tos-maliva-avt-0068/7333371558425198597~tplv-tiktokx-cropcenter:720:720.jpeg?dr=10399&refresh_token=67c4003c&x-expires=1776981600&x-signature=Q9FulC3lOakpCj0MPlR6Z1YwfSg%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=81f88b70&idc=no1a",
+          "is_verified": "False",
+          "is_secret": "False",
+          "sec_uid": "MS4wLjABAAAASzdYPLd8-reEzkvEjXLiCSItp-ElNMxyGWTxAM5geTUDydKgNpPddRrSvoH2zZHH",
+          "following_count": "36",
+          "follower_count": "18",
+          "heart_count": "0",
+          "video_count": "0",
+          "digg_count": "0"
+        },
+        "tags": [
+          "social",
+          "video"
+        ]
+      },
+      "username": "anonymous",
+      "parsing_enabled": true,
+      "ids_usernames": {
+        "anonymous": "username"
+      },
+      "rank": 24
+    },
+    {
+      "site": {
+        "url": "https://api.mojang.com/users/profiles/minecraft/{username}",
+        "urlMain": "https://minecraft.net/",
+        "checkType": "message",
+        "absenceStrs": [
+          "Couldn't find any profile with name"
+        ],
+        "regexCheck": "^.{1,25}$",
+        "usernameClaimed": "blue",
+        "usernameUnclaimed": "noonewouldeverusethis7",
+        "alexaRank": 1635,
+        "tags": [
+          "gaming"
+        ]
+      },
+      "url": "https://api.mojang.com/users/profiles/minecraft/anonymous",
+      "status": {
+        "username": "anonymous",
+        "site_name": "Minecraft",
+        "url": "https://api.mojang.com/users/profiles/minecraft/anonymous",
+        "status": "Claimed",
+        "ids": {},
+        "tags": [
+          "gaming"
+        ]
+      },
+      "username": "anonymous",
+      "parsing_enabled": true,
+      "rank": 1635
+    },
+    {
+      "site": {
+        "tags": [
+          "trading"
+        ],
+        "checkType": "status_code",
+        "alexaRank": 999,
+        "urlMain": "https://www.tradingview.com/",
+        "url": "https://www.tradingview.com/u/{username}",
+        "usernameClaimed": "blue",
+        "usernameUnclaimed": "noonewouldeverusethis7"
+      },
+      "url": "https://www.tradingview.com/u/anonymous",
+      "status": {
+        "username": "anonymous",
+        "site_name": "TradingView",
+        "url": "https://www.tradingview.com/u/anonymous",
+        "status": "Claimed",
+        "ids": {},
+        "tags": [
+          "trading"
+        ]
+      },
+      "username": "anonymous",
+      "parsing_enabled": true,
+      "rank": 999
+    },
+    {
+      "site": {
+        "tags": [
+          "gaming"
+        ],
+        "regexCheck": "^[^\\.]+$",
+        "checkType": "status_code",
+        "alexaRank": 785,
+        "urlMain": "https://itch.io/",
+        "url": "https://{username}.itch.io/",
+        "usernameClaimed": "blue",
+        "usernameUnclaimed": "noonewouldeverusethis7"
+      },
+      "url": "https://anonymous.itch.io/",
+      "status": {
+        "username": "anonymous",
+        "site_name": "Itch.io",
+        "url": "https://anonymous.itch.io/",
+        "status": "Claimed",
+        "ids": {},
+        "tags": [
+          "gaming"
+        ]
+      },
+      "username": "anonymous",
+      "parsing_enabled": true,
+      "rank": 785
+    },
+    {
+      "site": {
+        "tags": [
+          "review"
+        ],
+        "checkType": "status_code",
+        "alexaRank": 14969,
+        "urlMain": "https://www.vivino.com/",
+        "url": "https://www.vivino.com/users/{username}",
+        "usernameClaimed": "adam",
+        "usernameUnclaimed": "noonewouldeverusethis7"
+      },
+      "url": "https://www.vivino.com/users/anonymous",
+      "status": {
+        "username": "anonymous",
+        "site_name": "Vivino",
+        "url": "https://www.vivino.com/users/anonymous",
+        "status": "Claimed",
+        "ids": {},
+        "tags": [
+          "review"
+        ]
+      },
+      "username": "anonymous",
+      "parsing_enabled": true,
+      "rank": 14969
+    },
+    {
+      "site": {
+        "tags": [
+          "coding",
+          "sharing"
+        ],
+        "engine": "engineRedirect",
+        "urlMain": "https://gist.github.com",
+        "url": "https://gist.github.com/{username}",
+        "source": "GitHub",
+        "usernameUnclaimed": "noonewouldeverusethis7",
+        "usernameClaimed": "alex",
+        "checkType": "response_url"
+      },
+      "url": "https://gist.github.com/anonymous",
+      "status": {
+        "username": "anonymous",
+        "site_name": "GitHubGist [GitHub]",
+        "url": "https://gist.github.com/anonymous",
+        "status": "Claimed",
+        "ids": {},
+        "tags": [
+          "coding",
+          "sharing"
+        ]
+      },
+      "username": "anonymous",
+      "parsing_enabled": true,
+      "rank": 9223372036854775807
+    },
+    {
+      "site": {
+        "errors": {
+          "Website unavailable": "Site error",
+          "is currently offline": "Site error"
+        },
+        "checkType": "message",
+        "presenseStrs": [
+          "tt-avatar\" src=\"https"
+        ],
+        "absenceStrs": [
+          "tt-avatar\" src=\"\""
+        ],
+        "source": "TikTok",
+        "urlMain": "https://ttonlineviewer.com",
+        "url": "https://ttonlineviewer.com/user/{username}",
+        "usernameClaimed": "rednec",
+        "usernameUnclaimed": "noonewouldeverusethis77777"
+      },
+      "url": "https://ttonlineviewer.com/user/anonymous",
+      "status": {
+        "username": "anonymous",
+        "site_name": "TikTok Online Viewer [TikTok]",
+        "url": "https://ttonlineviewer.com/user/anonymous",
+        "status": "Claimed",
+        "ids": {},
+        "tags": []
+      },
+      "username": "anonymous",
+      "parsing_enabled": true,
+      "rank": 9223372036854775807
+    }
+  ],
+  "errors": [],
+  "summary": {
+    "total_accounts_found": 8,
+    "has_errors": false
+  }
+}

@@ -1,0 +1,81 @@
+# docker-compose.yml — orchestrates the two services that make up the
+# deployed OSINT Risk Assessment app.
+#
+#   app          — FastAPI + the OSINT tools (maigret/holehe/ghunt)
+#   phoneinfoga  — official PhoneInfoga binary serving its REST API
+#
+# Both services share an internal network.  The app reaches PhoneInfoga via
+# its service name (`phoneinfoga`), not localhost, since each container gets
+# its own loopback interface.
+#
+# Usage:
+#   docker compose up --build         # build + start, foreground
+#   docker compose up -d              # detached
+#   docker compose down               # stop
+#
+# Required on the host before `up`:
+#   - .env file at the project root (the API keys live there)
+#   - ~/.malfrats/ghunt/creds.m exists (run `ghunt login` on host once)
+
+services:
+
+  phoneinfoga:
+    # Official image, pinned to a stable tag.  Runs `phoneinfoga serve` by
+    # default on port 5000.  --no-client disables the web UI we don't use;
+    # we only call the REST API.
+    image: sundowndev/phoneinfoga:latest
+    container_name: tfm-phoneinfoga
+    command: ["serve", "--no-client"]
+    environment:
+      # PhoneInfoga reads NUMVERIFY_API_KEY at startup to enable the
+      # numverify scanner.  Falling back to empty string if .env doesn't
+      # set it keeps the service starting either way.
+      NUMVERIFY_API_KEY: "${NUMVERIFY_API_KEY:-}"
+    # Internal-only: do not expose 5000 to the host.  The app reaches it
+    # through the shared `tfmnet` network at http://phoneinfoga:5000/api.
+    expose:
+      - "5000"
+    networks:
+      - tfmnet
+    restart: unless-stopped
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tfm-app
+    # Read API keys (GOOGLE_API_KEY, HIBP_API_KEY, BRAVE_API_KEY, model
+    # selection, etc.) from the host's .env at start time.  The file is NOT
+    # baked into the image (see .dockerignore).
+    env_file:
+      - .env
+    environment:
+      # Override the host-default PhoneInfoga URL so the app talks to the
+      # sidecar container instead of `localhost:5000`.
+      PHONEINFOGA_URL: "http://phoneinfoga:5000/api"
+    ports:
+      # The university server should map its public 80/443 onto this.  For
+      # local testing visit http://localhost:8000.
+      - "8000:8000"
+    volumes:
+      # GHunt credentials — read-write.  ghunt always looks at
+      # $HOME/.malfrats/ghunt/creds.m (verified in ghunt's base.py) and
+      # rewrites the file on every run (token refresh, even when current
+      # tokens are still valid — see helpers/auth.py:check_and_gen).  Mounting
+      # :ro causes ghunt to abort with OSError: Read-only file system before
+      # processing any target.  rw lets ghunt refresh tokens in place; the
+      # host file IS the file, so refreshes survive container restarts.
+      - ${HOME}/.malfrats/ghunt/creds.m:/home/app/.malfrats/ghunt/creds.m
+      # Per-job debug folders — read-write, persisted on the host so we can
+      # inspect runs after the container is gone.
+      - ./runs:/app/runs
+    depends_on:
+      phoneinfoga:
+        condition: service_started
+    networks:
+      - tfmnet
+    restart: unless-stopped
+
+networks:
+  tfmnet:
+    driver: bridge

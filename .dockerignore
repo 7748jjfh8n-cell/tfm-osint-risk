@@ -1,0 +1,49 @@
+# Keep the image small AND prevent accidentally baking secrets or local
+# developer state into it.  Anything matched here is NOT sent to the Docker
+# build context and therefore cannot end up in the final image.
+
+# --- Secrets (must never be baked in) --------------------------------------
+.env
+.env.*
+*.pem
+*.key
+
+# --- Local dev state -------------------------------------------------------
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Runtime artifacts produced by the app on the host ---------------------
+# These are bind-mounted at runtime, not baked into the image.
+runs/
+debug_output/
+reports/
+
+# --- VCS / editor / OS noise -----------------------------------------------
+.git/
+.gitignore
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# --- Docs and notes (not needed in the image) ------------------------------
+meet/
+notes.md
+research.md
+todolist.md
+Summary.md
+README.md
+*.md
+!ghunt.md
+!phoneinfoga.md
+
+# --- Docker files themselves -----------------------------------------------
+Dockerfile
+docker-compose*.yml
+.dockerignore

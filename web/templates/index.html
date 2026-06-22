@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OSINT Risk Assessment</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="container">
+
+    <hgroup>
+      <h1>OSINT Risk Assessment</h1>
+      <p>Submit your identifiers to generate a personalised compromise graph.</p>
+    </hgroup>
+
+    <article>
+      <h2 style="margin-bottom: 0.4rem;">About this tool</h2>
+      <p>
+        This experiment is part of a Master's Thesis on automated OSINT
+        risk assessment to provide a risk score for an individual. From a handful of identifiers (one email is
+        enough), the system tries to find
+        out what an attacker could already learn about you online.
+      </p>
+      <p>
+        As a PoC, we are also testing LLMs social-network scraping capabilities, therefore the engine
+        also looks up your GitHub activity. 
+      </p>
+      <p>  
+        Any new identifiers it discovers are
+        used to <em>pivot</em>.
+      </p>
+      <p class="muted">
+        Everything is processed on this server only. Nothing leaves it
+        except the calls to the OSINT tools and the LLMs used (theoretically data is not used for training).
+      </p>
+    </article>
+
+    <article id="system-banner" class="banner">
+      <span id="system-state">Checking…</span>
+      <span id="system-detail" class="muted"></span>
+    </article>
+
+    <!-- ============================================================== Form -->
+    <section id="form-section">
+      <article>
+        <h2>Your identifiers</h2>
+        <p class="muted">
+          Provide at least one email. Other fields are optional. The
+          assessment typically takes <strong>around 5 minutes</strong>.
+          During the run a dialog will pop up if we discover new
+          identifiers (e.g.&nbsp;a secondary email from your commit history)
+          and ask whether they belong to you, so we don't add other
+          people's data to your graph.
+        </p>
+
+        <form id="submit-form">
+          <label>Emails (one per line, max 3)
+            <textarea id="emails" name="emails" rows="3"
+              placeholder="alice@example.com" required></textarea>
+          </label>
+
+          <label>Usernames (one per line, max 3)
+            <textarea id="usernames" name="usernames" rows="2"
+              placeholder="alice_42"></textarea>
+          </label>
+
+          <label>Phone (E.164, with leading '+', optional)
+            <input id="phone" name="phone" type="tel" placeholder="+34612345678">
+          </label>
+
+          <label>Full name (optional)
+            <input id="name" name="name" type="text" placeholder="Alice Example" maxlength="80">
+          </label>
+
+          <button type="submit" id="submit-btn">Start assessment</button>
+          <small id="submit-error" class="error" hidden></small>
+        </form>
+      </article>
+    </section>
+
+    <!-- ========================================================== Job panel -->
+    <section id="job-section" hidden>
+      <article>
+        <header>
+          <h2 style="margin-bottom: 0;">Assessment in progress</h2>
+          <small class="muted">Job: <code id="job-id"></code></small>
+        </header>
+
+        <div>
+          <strong>Status:</strong> <span id="job-status">…</span>
+          <progress id="job-progress" indeterminate></progress>
+          <p id="job-message" class="muted"></p>
+          <p id="job-error" class="error" hidden></p>
+        </div>
+
+        <aside class="job-notice">
+          <p>
+            <strong>This will take around 5 minutes.</strong>
+            Please keep this tab open.
+          </p>
+          <p>
+            While we investigate, a dialog may pop up asking whether a
+            newly-discovered identifier (for example a secondary email
+            found in your commit history) belongs to you. You will have
+            30 seconds to respond; if you don't, we will treat it as a Yes.
+          </p>
+        </aside>
+
+        <footer>
+          <button id="cancel-btn" class="secondary outline">Cancel</button>
+        </footer>
+      </article>
+    </section>
+
+    <!-- =================================================== Risk score hero -->
+    <section id="risk-section" hidden>
+      <article id="risk-card">
+        <header>
+          <h2 style="margin-bottom: 0;">Your overall risk score</h2>
+        </header>
+        <p>
+          This is the main output of the assessment: a propagated risk
+          score for you as an individual, derived from every piece of
+          evidence we gathered and the way risk flows through the graph.
+        </p>
+        <div class="risk-hero">
+          <div class="risk-score">
+            <span id="risk-percent">0%</span>
+            <span id="risk-band" class="risk-band">—</span>
+          </div>
+          <div class="risk-contributors">
+            <h4>Top contributors</h4>
+            <ol id="risk-contributors-list"></ol>
+            <p class="muted" id="risk-target" style="margin: 0.4rem 0 0;"></p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===================================================== Graph viewer -->
+    <section id="graph-section" hidden>
+      <article>
+        <header>
+          <h2 style="margin-bottom: 0;">Your compromise graph</h2>
+        </header>
+        <p>
+          Below is the knowledge graph built from everything we found
+          about you given the identifiers you provided. Each node
+          represents one piece of information (an email, a username, a
+          breach, a finding, etc.); its size is set deterministically
+          from how critical that piece of data is and how confident we
+          are that it is real and actually affects you. The arrows show
+          how risk propagates between data points — for instance, a
+          leaked password node points to the accounts it could open.
+          Hover any node or edge for details. It is interactive!
+        </p>
+        <iframe id="graph-frame" title="Interactive OSINT graph"></iframe>
+        <footer>
+          <a id="graph-open" target="_blank" rel="noopener">Open in new tab ↗</a>
+          &nbsp;·&nbsp;
+          <button id="restart-btn" class="secondary outline">Run a new assessment</button>
+        </footer>
+      </article>
+    </section>
+
+    <!-- ============================================================ Adviser -->
+    <section id="adviser-section" hidden>
+      <article>
+        <header>
+          <h2 style="margin-bottom: 0;">Personal adviser</h2>
+        </header>
+        <p>
+          Below is a chatbot that gives you a personalised cybersecurity
+          risk assessment for your case and lets you ask follow-up
+          questions about what we found.
+        </p>
+
+        <div id="adviser-history" class="chat"></div>
+        <div id="adviser-loading" class="muted" hidden>Adviser is thinking…</div>
+
+        <form id="adviser-form">
+          <label>Your question
+            <textarea id="adviser-question" rows="2"
+              placeholder="e.g. Which breach should I worry about first?"
+              maxlength="2000"></textarea>
+          </label>
+          <button type="submit" id="adviser-send-btn">Send</button>
+          <small id="adviser-error" class="error" hidden></small>
+        </form>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- ====================================================== Confirmation modal -->
+  <dialog id="confirm-modal">
+    <article>
+      <header>
+        <h3 style="margin: 0;">Is this you?</h3>
+      </header>
+      <p>While investigating, we discovered a new identifier linked to one
+        of yours. We will only add it to your graph if you confirm it
+        actually belongs to you.</p>
+      <p>
+        <strong>Type:</strong> <span id="confirm-kind"></span><br>
+        <strong>Value:</strong> <code id="confirm-value"></code><br>
+        <strong>Source:</strong> <span id="confirm-source" class="muted"></span>
+      </p>
+      <p class="muted" id="confirm-countdown" style="margin-bottom: 0;">
+        You have 30 seconds to respond. If you don't, we will treat it as a Yes.
+      </p>
+      <footer>
+        <button id="confirm-deny" class="secondary">No, not mine</button>
+        <button id="confirm-accept">Yes, that's me</button>
+      </footer>
+    </article>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+  <script src="/static/app.js?v=3"></script>
+</body>
+</html>

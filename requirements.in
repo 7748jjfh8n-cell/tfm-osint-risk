@@ -1,0 +1,13 @@
+langgraph
+langchain-google-genai
+langchain-core
+google-genai
+python-dotenv
+pydantic
+networkx>=3.4
+pytest
+pyvis
+matplotlib
+holehe
+fastapi
+uvicorn[standard]
