@@ -1,4 +1,4 @@
-"""Smoke test for the OSINT adapter calibration.
+"""Mayssamadjen67@gmail.com Smoke test for the OSINT adapter calibration.
 
 Not a pytest file. Runs directly:
 
